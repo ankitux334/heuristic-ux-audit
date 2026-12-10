@@ -19,7 +19,7 @@ An open-source AI skill that helps product teams review a screen against Nielsen
 4. Open that product repository in VS Code and start a Copilot Chat conversation in Agent mode.
 5. Attach a screenshot or give the frame link, then ask:
 
-   > Use the heuristic-ux-audit skill to review this checkout screen. Platform: mobile web. Primary user goal: complete a purchase. Target users: first-time customers.
+    > Use the heuristic-ux-audit skill to review this checkout screen. Platform: mobile web. Screen/flow purpose: help a customer complete checkout. Target users & primary task: first-time customers completing a purchase. Business goal: increase completed purchases and reduce checkout drop-offs.
 
 The skill should be discovered from its description. If it is not, confirm that the folder is at `.github/skills/heuristic-ux-audit/` and that Agent mode is enabled. Skill support and discovery may vary by editor version.
 
