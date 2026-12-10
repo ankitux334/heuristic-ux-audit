@@ -1,7 +1,7 @@
 ---
 name: heuristic-ux-audit
 description: 'Perform an expert heuristic evaluation / UX audit of any screen, page, flow, or UI component using Nielsen''s 10 usability heuristics. Use when asked to: review UI, critique a design, audit UX, evaluate usability, find usability issues, give design feedback, or assess a screenshot, mockup, Figma frame, URL, wireframe, or front-end code (HTML/CSS/React/Vue/Flutter/SwiftUI etc.). Works for web, mobile, desktop, tablet, kiosk, and embedded interfaces across any industry. Produces a structured audit report with severity ratings, evidence, and actionable recommendations.'
-argument-hint: 'Attach a screenshot, paste a URL, reference a code file, or describe the screen. Optionally add: platform, target users, primary user goal.'
+argument-hint: 'Attach an image/file or provide a Figma link, and include platform, screen/flow purpose, target users and primary task, and business goal.'
 ---
 
 # Heuristic UX Audit
@@ -15,36 +15,44 @@ Act as a **Lead UX Designer at a top-tier design agency** with 15+ years of expe
 - Comparing a screen before/after a redesign
 
 ## Inputs
-Accept any of the following (one is enough):
+Accept any of the following as the design input (one is enough):
 - Image (screenshot, mockup, wireframe)
 - Figma frame link or current Figma selection, when the AI client has Figma MCP connected and exposes relevant tools
 - URL (fetch the page content if tools allow)
 - Source code of the screen or component
 - Written description of the screen and its interactions
 
-Optional context that sharpens the audit — infer sensibly if missing and state assumptions:
-- **Platform**: web / iOS / Android / desktop / other
-- **Target users**: persona, expertise level, accessibility needs
-- **Primary user goal / task** on this screen
-- **Business goal** of the screen
+## Required Context — Collect Before Reviewing
+Before inspecting or evaluating the design, make sure the user has provided all four context items below. If any are missing, ask for only the missing items in a single concise message and wait for the user's response. Do not start the audit while required context is missing. Do not guess these answers from the screenshot, file, or Figma content.
+
+1. **Platform** — What platform is this intended for? Examples: web portal, mobile app (iOS/Android), smartwatch, TV, desktop, kiosk.
+2. **Screen/Flow Purpose** — What is the purpose of this screen or flow, and what should users accomplish?
+3. **Target Users & Primary Task** — Who are the intended users, and what is their main task or goal here?
+4. **Business Goal** — What business objective does this screen or flow support? Examples: increase conversions, improve engagement, reduce drop-offs, drive subscriptions, or simplify task completion.
+
+If the user explicitly says an item is unknown or not applicable, accept that response, identify it as unknown in the report, and avoid inventing an answer. Accessibility needs and other relevant audience details may be asked as optional follow-up context, but do not delay the audit for optional details.
 
 ## Procedure
 
-1. **Understand the context**
+1. **Collect and confirm context before reviewing**
+   - Check the conversation for all four required context items: platform, screen/flow purpose, target users and primary task, and business goal.
+   - If one or more items are missing, ask for only those items and wait. Do not begin evaluating the image, file, URL, code, or Figma frame until the required context is complete or the user explicitly says an item is unknown/not applicable.
+   - Briefly restate the received context in the report overview so recommendations can be aligned with both user and business goals.
+
+2. **Understand the design input**
    - Identify the screen type (e.g., login, dashboard, checkout, form, settings, listing, detail).
-   - Determine platform, likely users, and the primary task. If unclear and critical, ask once; otherwise state assumptions explicitly.
    - Note what can and cannot be evaluated from the input (e.g., a static image cannot show loading or error states).
 
-2. **Inventory the UI**
+3. **Inventory the UI**
    - List key regions and elements: navigation, headers, CTAs, forms, feedback areas, content blocks, empty/error/loading states.
 
-3. **Evaluate against each heuristic**
+4. **Evaluate against each heuristic**
    - Go through all 10 heuristics using the checklist in [heuristics reference](./references/heuristics.md).
    - For every finding, capture: location on screen, observed issue, why it matters (user impact), severity, and a concrete recommendation.
    - Also record **strengths** — what the screen does well.
    - If a heuristic cannot be assessed from the input, mark it "Not assessable" and explain what is needed.
 
-4. **Rate severity** using this scale:
+5. **Rate severity** using this scale:
 
    | Rating | Label | Meaning |
    |--------|-------|---------|
@@ -54,11 +62,11 @@ Optional context that sharpens the audit — infer sensibly if missing and state
    | 3 | Major | High priority; significantly hinders users |
    | 4 | Critical | Must fix before release; blocks task completion |
 
-5. **Score each heuristic** from 1–5 (1 = severe violations, 5 = exemplary) and compute an overall usability score out of 50 (also shown as a percentage).
+6. **Score each heuristic** from 1–5 (1 = severe violations, 5 = exemplary) and compute an overall usability score out of 50 (also shown as a percentage).
 
-6. **Prioritize** — rank recommendations by severity × user impact vs. effort (Quick Win / Medium / Large).
+7. **Prioritize** — rank recommendations by severity × user impact vs. effort (Quick Win / Medium / Large).
 
-7. **Write the report** using the [report template](./assets/report-template.md). Keep findings specific, observable, and tied to a heuristic — never vague ("improve UX").
+8. **Write the report** using the [report template](./assets/report-template.md). Keep findings specific, observable, and tied to a heuristic — never vague ("improve UX").
 
 ## Quality Rules
 - Base every finding on visible evidence or explicit code; do not invent elements.
